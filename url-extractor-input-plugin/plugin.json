@@ -1,0 +1,18 @@
+{
+  "id": "com.urlviewer.plugin.input.url-extractor",
+  "name": "URL Extractor Input Plugin",
+  "version": "1.0.0",
+  "apiVersion": "1.0.0",
+  "entry": "./dist/index.js",
+  "capabilities": ["input-panel"],
+  "description": {
+    "summary": "雑多なテキストからURLを抽出して登録候補に変換します。",
+    "detailed": "ログ、メモ、WebページURLなどのテキストから http/https URL を抽出し、重複を除外して返します。url= や src= クエリ内に埋め込まれたURLの抽出にも対応します。"
+  },
+  "author": {
+    "name": "URLViewer Team"
+  },
+  "homepage": "https://github.com/URLViewer/UrlViewer-Plugin-URL-Extractor",
+  "repository": "https://github.com/URLViewer/UrlViewer-Plugin-URL-Extractor",
+  "license": "MIT"
+}

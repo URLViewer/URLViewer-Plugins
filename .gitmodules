@@ -1,0 +1,3 @@
+[submodule "url-extractor-input-plugin"]
+	path = url-extractor-input-plugin
+	url = https://github.com/URLViewer/UrlViewer-Plugin-URL-Extractor.git
