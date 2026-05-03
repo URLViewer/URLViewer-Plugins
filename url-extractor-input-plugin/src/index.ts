@@ -1,5 +1,24 @@
-import manifest from "../plugin.json";
-import type { RendererPluginDefinition } from "@m3u8viewer/plugin-sdk";
+import type { PluginManifestV1, RendererPluginDefinition } from "@urlviewer/plugin-sdk";
+
+const manifest: PluginManifestV1 = {
+  id: "com.urlviewer.plugin.input.url-extractor",
+  name: "URL Extractor Input Plugin",
+  version: "1.0.0",
+  apiVersion: "1.0.0",
+  entry: "./dist/index.js",
+  capabilities: ["input-panel"],
+  description: {
+    summary: "雑多なテキストからURLを抽出して登録候補に変換します。",
+    detailed:
+      "ログ、メモ、WebページURLなどのテキストから http/https URL を抽出し、重複を除外して返します。url= や src= クエリ内に埋め込まれたURLの抽出にも対応します。",
+  },
+  author: {
+    name: "URLViewer Team",
+  },
+  homepage: "https://github.com/URLViewer/UrlViewer-Plugin-URL-Extractor",
+  repository: "https://github.com/URLViewer/UrlViewer-Plugin-URL-Extractor",
+  license: "MIT",
+};
 
 const EMBEDDED_URL_QUERY_KEYS = [
   "url",
@@ -78,24 +97,24 @@ function extractUrls(input: string): string[] {
   const pattern = /https?:\/\/[^\s"'<>]+/gi;
   const rawCandidates = input.match(pattern) || [];
 
-  const unique = new Set<string>();
+  const unique: Record<string, true> = Object.create(null);
   const urls: string[] = [];
 
   const enqueue = (candidate: string): void => {
     const normalized = tryNormalizeUrl(trimCandidate(candidate));
-    if (!normalized || unique.has(normalized)) {
+    if (!normalized || unique[normalized]) {
       return;
     }
 
-    unique.add(normalized);
+    unique[normalized] = true;
     urls.push(normalized);
 
     const embedded = collectEmbeddedUrls(normalized);
     for (const embeddedUrl of embedded) {
-      if (unique.has(embeddedUrl)) {
+      if (unique[embeddedUrl]) {
         continue;
       }
-      unique.add(embeddedUrl);
+      unique[embeddedUrl] = true;
       urls.push(embeddedUrl);
     }
   };
